@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "unit": "meter",
+  "up": "+Y",
+  "forwardAtStart": "+Z",
+  "spawn": [
+    0,
+    0.04,
+    -12
+  ],
+  "comparisonDurationSeconds": 60,
+  "clock": "foreground unscaled frame time, ignores first resumed frame, starts on first movement/action; movement delta separately capped at 65ms",
+  "wetCrossings": [
+    -2.7,
+    4.7
+  ],
+  "onFootCheckpoints": [
+    -2.6,
+    5.2
+  ],
+  "thresholdZ": 9.65,
+  "camera": {
+    "followDistance": 4.65,
+    "initialPitchDeg": 14,
+    "fovDeg": 58
+  },
+  "walkMps": 2.42,
+  "sprintMps": 5.15,
+  "train": {
+    "trackZ": 18.2,
+    "boardingMark": [
+      0,
+      0.06,
+      15.85
+    ],
+    "radius": 2,
+    "carArrivalAt": 18,
+    "doorOpenAt": 19,
+    "doorCloseAt": 42,
+    "departAt": 43,
+    "carStartX": -32,
+    "carDestinationX": 33,
+    "seat": "14A"
+  },
+  "autoOptional": {
+    "autoZ": 6.35,
+    "boardingMark": [
+      0,
+      0.05,
+      5.15
+    ],
+    "radius": 1.6,
+    "approachAt": 3,
+    "arrivalAt": 15,
+    "departAt": 31,
+    "dropoffAt": 50,
+    "carStartX": -12,
+    "carDestinationX": 16
+  }
+}
