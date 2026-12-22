@@ -75,6 +75,25 @@ namespace LastLight.Editor
                 throw new InvalidOperationException("Missing prototype scene. Open the extracted project root, not its Assets folder.");
         }
 
+        internal static void ConfigureAndroidPlayer()
+        {
+            PlayerSettings.companyName = "Last Light";
+            PlayerSettings.productName = "Last Light - Patna Prototype";
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, Package);
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
+            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToPortrait = true;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
+                new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
+        }
+
         private static void Build(string output)
         {
             RequireScene();
@@ -85,22 +104,8 @@ namespace LastLight.Editor
             VerifyRules();
             // Offline test build. Never upload or write a store signing keystore.
             EditorUserBuildSettings.buildAppBundle = false;
-            PlayerSettings.companyName = "Last Light";
-            PlayerSettings.productName = "Last Light - Patna Prototype";
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, Package);
-            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
-            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            ConfigureAndroidPlayer();
             PlayerSettings.Android.useCustomKeystore = false;
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
-            PlayerSettings.allowedAutorotateToPortrait = true;
-            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
-            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
-            PlayerSettings.allowedAutorotateToLandscapeRight = true;
-            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
-            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
-                new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
             string full = Path.GetFullPath(output);
             Directory.CreateDirectory(Path.GetDirectoryName(full));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
