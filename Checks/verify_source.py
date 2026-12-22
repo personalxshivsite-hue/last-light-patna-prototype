@@ -9,7 +9,17 @@ def read(p): return (root / p).read_text(encoding="utf-8")
 contract = json.loads(read("Checks/route-contract.json"))
 manifest = json.loads(read("Packages/manifest.json"))
 assert contract["comparisonDurationSeconds"] == 60
-assert all(k.startswith("com.unity.modules.") for k in manifest["dependencies"])
+# Exact dependency allowlist for this prototype on Unity 6000.3.30f1.
+# Unity 6.3 built-in list: https://docs.unity.com/en-us/engine/6000.3/manual/packages-list/packages-all/pack-build
+allowed_builtin = {
+    "com.unity.modules.audio",
+    "com.unity.modules.imgui",
+    "com.unity.modules.particlesystem",
+    "com.unity.modules.physics",
+    "com.unity.modules.ui",
+}
+unexpected = sorted(set(manifest["dependencies"]) - allowed_builtin)
+assert not unexpected, ("unsupported prototype package IDs", unexpected)
 assert all(v == "1.0.0" for v in manifest["dependencies"].values())
 assert "6000.3.30f1" in read("ProjectSettings/ProjectVersion.txt")
 scene = "Assets/LastLight/Scenes/LastLightPatnaPrototype.unity"
