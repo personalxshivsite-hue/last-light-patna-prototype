@@ -4,7 +4,7 @@
 **Native port 0.2.0:** Start with **[NATIVE-PORT.md](NATIVE-PORT.md)** for the new default Junction–Golghar NPC passenger ride, fares, curb exit, native save, and what remains before a full app. **[VERIFICATION.md](VERIFICATION.md)** records the actual checks for this source snapshot. No APK is enclosed.
 
 ## Open and play
-1. Extract the entire ZIP. The project root is the folder containing `Assets`, `Packages` and `ProjectSettings`.
+1. Download the source ZIP from GitHub's Code menu and extract it, or clone the repository. The project root is the folder containing `Assets`, `Packages` and `ProjectSettings`.
 2. In Unity Hub add that folder and open with **Unity 6000.3.30f1** ([official pinned Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)). Let the Editor finish importing. It uses the **Built-in Render Pipeline**, Unity's built-in modules and no asset-store or URP package. Use a legitimately activated Editor you already have access to.
 3. Choose **Last Light → Set scene and play** from the Editor menu, or open **Assets/LastLight/Scenes/LastLightPatnaPrototype.unity** and press Play. The entry scene is intentionally empty in edit mode; the scene and original models assemble when Play starts.
 4. On desktop: **WASD**, **Shift**, right-drag to orbit, **E** to board/change view, **R** reset, **T** before starting to change mode (Train/Auto), **M** sound. On touch: drag lower-left to move, drag right to turn, hold Run with a second finger, use Board, tap Window/Aisle after boarding.
