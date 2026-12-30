@@ -11,7 +11,7 @@ for f in "$ui"/UnityEngine.*Module.dll "$ui/UnityEngine.dll";do engineRefs+=("/r
 for f in "$ui"/UnityEditor.*Module.dll "$ui/UnityEditor.dll";do editorRefs+=("/r:$f");done
 "$mono" "$compiler" "${flags[@]}" "${engineRefs[@]}" /define:UNITY_ANDROID "/out:$out/Player.dll" Assets/LastLight/*.cs
 "$mono" "$compiler" "${flags[@]}" "${engineRefs[@]}" /define:UNITY_EDITOR,UNITY_ANDROID "/out:$out/RuntimeInEditor.dll" Assets/LastLight/*.cs
-"$mono" "$compiler" "${flags[@]}" "${engineRefs[@]}" "${editorRefs[@]}" /define:UNITY_EDITOR,UNITY_ANDROID "/r:$out/RuntimeInEditor.dll" "/out:$out/BuildMenu.dll" Assets/LastLight/Editor/*.cs
+"$mono" "$compiler" "${flags[@]}" "${engineRefs[@]}" "${editorRefs[@]}" /define:UNITY_EDITOR,UNITY_ANDROID "/r:$out/RuntimeInEditor.dll" "/out:$out/BuildMenu.dll" Assets/LastLight/Editor/*.cs Assets/Editor/*.cs
 "$mono" "$compiler" /nologo /define:LASTLIGHT_RULE_TESTS "/out:$out/Rules.exe" Assets/LastLight/{PassengerTrip,PassengerLane,PassengerRuleChecks,RideSchedule}.cs Checks/PassengerRules.cs
 "$mono" "$out/Rules.exe"
 printf '%s\n' "Player C# sources, Editor C# context, and build menu type-checked against actual Unity DLLs. No Unity scene was run, no player packaged."
