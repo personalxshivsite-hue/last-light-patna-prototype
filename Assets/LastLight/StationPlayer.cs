@@ -198,7 +198,9 @@ namespace LastLight
             if(autoMode && trip.Phase==PassengerTrip.State.Booked) GUI.Box(modeRect,"CANCEL / C",hudButton);
             if(autoMode) GUI.Box(useRect,trip.Phase==PassengerTrip.State.AtCurb?"STEP OUT / E":
                 trip.Phase==PassengerTrip.State.Seated?(window?"CABIN / E":"WINDOW / E"):
-                trip.Phase==PassengerTrip.State.Booked?"BOARD Rs 52":trip.Phase==PassengerTrip.State.Paid?"PAID Rs 52":"BOOK Rs 52",hudButton);
+                trip.Phase == PassengerTrip.State.Paid ? "PAID Rs 52" :
+                runTime >= RideSchedule.AutoDeparture ? "DEPARTED" :
+                trip.Phase == PassengerTrip.State.Booked ? "BOARD Rs 52" : "BOOK Rs 52", hudButton);
             else GUI.Box(useRect, seated ? (window ? "AISLE" : "WINDOW") : "BOARD / E", hudButton);
             if (!seated) GUI.Box(runRect, "RUN / SHIFT", hudButton);
             if (!seated && (Application.isMobilePlatform || Input.touchCount > 0))
