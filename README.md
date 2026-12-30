@@ -7,8 +7,20 @@
 1. Download the source ZIP from GitHub's Code menu and extract it, or clone the repository. The project root is the folder containing `Assets`, `Packages` and `ProjectSettings`. Select this project root in Unity Hub, not the `Assets` subfolder.
 2. In Unity Hub add that folder and open with **Unity 6000.3.30f1** ([official pinned Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)). Let the Editor finish importing. It uses the **Built-in Render Pipeline**, Unity's built-in modules and no asset-store or URP package. Use a legitimately activated Editor you already have access to.
 3. Choose **Last Light → Set scene and play** from the Editor menu, or open **Assets/LastLight/Scenes/LastLightPatnaPrototype.unity** and press Play. The entry scene is intentionally empty in edit mode; the scene and original models assemble when Play starts.
-4. On desktop: **WASD**, **Shift**, right-drag to orbit, **E** to board/change view, **R** reset, **T** before starting to change mode (Train/Auto), **M** sound. On touch: drag lower-left to move, drag right to turn, hold Run with a second finger, use Board, tap Window/Aisle after boarding.
-5. Move through both wet crosswalks and stand on the yellow mark at Track 1. The clock starts on first movement or action. Train comes to a stop at 18 s, opens from 19 s, locks at 42 s and departs at 43 s. After boarding, E or Window changes the view. Run ends at 60 s. Auto is now the default. At the curb after the second crossing, book then board as above; its stationary boarding window is 15–31 s, it stops at the drop-off at 50 s, and you can step out there. Do not try to board either vehicle while moving.
+
+### Auto to Golghar (default)
+
+1. Cross both wet crosswalks and stop at the ochre curb. The timer starts when you first move or use an action.
+2. Press **E** or tap **BOOK Rs 52** to reserve a seat for free. Wait for the auto to stop at 15 seconds, then press **E** or tap **BOARD Rs 52**. Board promptly to finish getting seated before it departs at 31 seconds.
+3. Press **E** or tap **CABIN** or **WINDOW** while riding to change the view. When the auto stops at Golghar at 50 seconds, press **E** or tap **STEP OUT**. On a fresh run, the ₹52 fare settles once on exit and the sample wallet reads ₹9,948.
+
+### Train comparison
+
+1. Before moving, press **T** or tap **AUTO / T** to switch to Train. Cross both wet crosswalks and stand on the yellow mark at Track 1.
+2. The train stops at 18 seconds and the doors start opening at 19 seconds. When they are fully open, press **E** or tap **BOARD / E**. The boarding window closes at 42 seconds and the train departs at 43 seconds.
+3. Press **E** or tap **WINDOW** or **AISLE** to change the view. The comparison ends at 60 seconds.
+
+On desktop, use **WASD** to move, **Shift** to run, and right-drag to look. On touch, drag from the lower-left to move, drag on the right to look, and hold **RUN** with a second finger. Press **R** or tap **RESET** to restart and clear the prototype's saved ride. Press **M** or tap **SOUND** to toggle audio.
 
 ## Build the Android dev APK
 Use Unity Hub to add **Android Build Support**, **Android SDK & NDK Tools** and **OpenJDK** to the same Editor. In **File → Build Profiles**, switch to Android. Choose **Last Light → Build Android DEVELOPMENT APK**. Select the destination. The helper uses ARM64, Android 8+ as the requested minimum, GLES3 and the Editor's debug signing flow; this is not a store release. It calls the native Unity build pipeline and reports success or errors, rather than generating a placeholder.
