@@ -4,6 +4,9 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
+if not __debug__:
+    raise SystemExit("Source verification requires assertions. Run without -O or PYTHONOPTIMIZE.")
+
 root = Path(__file__).resolve().parent.parent
 def read(p): return (root / p).read_text(encoding="utf-8")
 contract = json.loads(read("Checks/route-contract.json"))
