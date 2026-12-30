@@ -31,8 +31,9 @@ assert "6000.3.30f1" in read("ProjectSettings/ProjectVersion.txt")
 scene = "Assets/LastLight/Scenes/LastLightPatnaPrototype.unity"
 metadata = read(scene + ".meta")
 guid = re.search(r"^guid: ([a-f0-9]{32})$", metadata, re.M).group(1)
-assert guid in read("ProjectSettings/EditorBuildSettings.asset")
-assert scene in read("ProjectSettings/EditorBuildSettings.asset")
+build_settings = read("ProjectSettings/EditorBuildSettings.asset")
+scene_entry = rf"^[ ]+- enabled: 1\n[ ]+path: {re.escape(scene)}\n[ ]+guid: {guid}$"
+assert re.search(scene_entry, build_settings, re.M), ("missing enabled build scene", scene, guid)
 assert scene in read("Assets/LastLight/Editor/PrototypeBuild.cs")
 assert "SceneRoots:" in read(scene) and "{fileID: 1001}" in read(scene)
 assert "activeInputHandler: 0" in read("ProjectSettings/ProjectSettings.asset")
