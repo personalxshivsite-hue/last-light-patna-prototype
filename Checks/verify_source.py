@@ -71,6 +71,16 @@ for k,v in {"Arrival":train["carArrivalAt"],"DoorOpen":train["doorOpenAt"],"Door
             "AutoArrival":auto["arrivalAt"],"AutoDeparture":auto["departAt"],"AutoDropoff":auto["dropoffAt"]}.items():
     assert actual[k] == v, (k, actual.get(k), v)
 
+# The runtime predicates must agree with the shared boarding distances.
+for method, route in [("CanBoard", train), ("CanBoardAuto", auto)]:
+    predicate = re.search(rf"public static bool {method}\([^)]*\)\s*=>\s*([^;]+);", source)
+    assert predicate, ("missing boarding predicate", method)
+    radius = re.search(r"distance\s*<=\s*(\d+(?:\.\d+)?)f\b", predicate.group(1))
+    assert radius, ("missing boarding radius", method)
+    assert float(radius.group(1)) == route["radius"], (
+        "boarding radius differs from route contract", method, radius.group(1), route["radius"]
+    )
+
 # Walking route can reach both vehicles without sprint in the stated windows.
 from math import isclose
 walk = contract["walkMps"]
