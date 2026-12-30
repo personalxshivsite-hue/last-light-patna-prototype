@@ -27,7 +27,10 @@ unexpected = sorted(declared - required_builtin)
 assert not missing, ("missing required prototype package IDs", missing)
 assert not unexpected, ("unsupported prototype package IDs", unexpected)
 assert all(v == "1.0.0" for v in manifest["dependencies"].values())
-assert "6000.3.30f1" in read("ProjectSettings/ProjectVersion.txt")
+expected_editor = "6000.3.30f1"
+project_version = read("ProjectSettings/ProjectVersion.txt")
+editor_versions = re.findall(r"^m_EditorVersion: ([^\r\n]+)$", project_version, re.M)
+assert editor_versions == [expected_editor], ("unexpected Unity Editor version", editor_versions, expected_editor)
 scene = "Assets/LastLight/Scenes/LastLightPatnaPrototype.unity"
 metadata = read(scene + ".meta")
 guid = re.search(r"^guid: ([a-f0-9]{32})$", metadata, re.M).group(1)
